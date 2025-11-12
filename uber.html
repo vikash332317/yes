@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ट्रैक्टर किराए पर लें - ट्रैक्टर सेवा</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #c8e6c9;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://source.unsplash.com/1600x900/?tractor,farm') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: #1b5e20;
+        }
+        
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #2e7d32;
+            border: 1px solid #2e7d32;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .btn-complete {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        .btn-complete:hover {
+            background-color: #f57c00;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2e7d32;
+            font-size: 2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #2e7d32;
+        }
+        
+        .forms-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .form-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .form-card h3 {
+            margin-bottom: 20px;
+            color: #2e7d32;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .how-it-works {
+            background-color: white;
+            padding: 50px 0;
+            margin-bottom: 50px;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: #2e7d32;
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #c8e6c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Login Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: #2e7d32;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            margin-bottom: 50px;
+        }
+        
+        .dashboard-header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .request-form, .requests-list {
+            margin-bottom: 30px;
+        }
+        
+        .request-item {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .request-actions {
+            margin-top: 10px;
+        }
+        
+        .contact-info {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-accepted {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .current-task {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2e7d32;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">ट्रैक्टर सेवा</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">होम</a></li>
+                    <li><a href="#how-it-works">कैसे काम करता है</a></li>
+                    <li><a href="#register">रजिस्टर करें</a></li>
+                    <li><a href="#" id="login-link">लॉगिन</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ट्रैक्टर किराए पर लें या दें</h1>
+            <p>हमारी सेवा के माध्यम से ट्रैक्टर उपयोगकर्ता और मालिक आसानी से जुड़ सकते हैं। अपनी लोकेशन डालें और नजदीकी ट्रैक्टर खोजें।</p>
+            <a href="#register" class="btn">अभी रजिस्टर करें</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🚜</div>
+                <h3>आसान खोज</h3>
+                <p>अपनी लोकेशन डालें और नजदीकी उपलब्ध ट्रैक्टरों की सूची प्राप्त करें।</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>लोकेशन आधारित</h3>
+                <p>हमारी सिस्टम आपके नजदीकी ट्रैक्टर मालिकों को ढूंढती है।</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>सीधा संपर्क</h3>
+                <p>रिक्वेस्ट स्वीकार होने पर दोनों पक्षों को एक-दूसरे का मोबाइल नंबर मिलता है।</p>
+            </div>
+        </section>
+
+        <h2 class="section-title">रजिस्ट्रेशन</h2>
+        <div class="forms-container" id="register">
+            <div class="form-card">
+                <h3>ट्रैक्टर उपयोगकर्ता के लिए रजिस्ट्रेशन</h3>
+                <form id="user-registration">
+                    <div class="form-group">
+                        <label for="user-name">पूरा नाम</label>
+                        <input type="text" id="user-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-phone">मोबाइल नंबर</label>
+                        <input type="tel" id="user-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-location">लोकेशन</label>
+                        <input type="text" id="user-location" placeholder="शहर, गाँव या पता" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-password">पासवर्ड</label>
+                        <input type="password" id="user-password" required>
+                    </div>
+                    <button type="submit" class="btn">रजिस्टर करें</button>
+                </form>
+            </div>
+            
+            <div class="form-card">
+                <h3>ट्रैक्टर मालिक के लिए रजिस्ट्रेशन</h3>
+                <form id="owner-registration">
+                    <div class="form-group">
+                        <label for="owner-name">पूरा नाम</label>
+                        <input type="text" id="owner-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="owner-phone">मोबाइल नंबर</label>
+                        <input type="tel" id="owner-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="owner-location">लोकेशन</label>
+                        <input type="text" id="owner-location" placeholder="शहर, गाँव या पता" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tractor-details">ट्रैक्टर विवरण</label>
+                        <input type="text" id="tractor-details" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="owner-password">पासवर्ड</label>
+                        <input type="password" id="owner-password" required>
+                    </div>
+                    <button type="submit" class="btn">रजिस्टर करें</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>लॉगिन करें</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="user-type">आप कौन हैं?</label>
+                        <select id="user-type" required>
+                            <option value="">चुनें...</option>
+                            <option value="user">ट्रैक्टर उपयोगकर्ता</option>
+                            <option value="owner">ट्रैक्टर मालिक</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-phone">मोबाइल नंबर</label>
+                        <input type="tel" id="login-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">पासवर्ड</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn">लॉगिन करें</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div id="user-dashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>ट्रैक्टर उपयोगकर्ता डैशबोर्ड</h2>
+                <button id="user-logout" class="btn btn-secondary">लॉगआउट</button>
+            </div>
+            <div class="dashboard-content">
+                <div class="request-form">
+                    <h3>ट्रैक्टर के लिए अनुरोध करें</h3>
+                    <form id="tractor-request-form">
+                        <div class="form-group">
+                            <label for="request-location">आपकी लोकेशन</label>
+                            <input type="text" id="request-location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="request-details">अतिरिक्त जानकारी</label>
+                            <input type="text" id="request-details" placeholder="कितने दिनों के लिए चाहिए?">
+                        </div>
+                        <button type="submit" class="btn" id="submit-request-btn">
+                            अनुरोध भेजें
+                            <span id="request-loading" class="loading" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+                <div class="requests-list">
+                    <h3>आपके अनुरोध</h3>
+                    <div id="user-requests-container">
+                        <!-- User requests will be populated here -->
+                    </div>
+                </div>
+                <div class="contact-info" id="user-contact-info">
+                    <h4>ट्रैक्टर मालिक का संपर्क नंबर</h4>
+                    <p id="owner-contact-number"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Owner Dashboard -->
+        <div id="owner-dashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>ट्रैक्टर मालिक डैशबोर्ड</h2>
+                <button id="owner-logout" class="btn btn-secondary">लॉगआउट</button>
+            </div>
+            <div class="dashboard-content">
+                <!-- Current Active Task (Only show if owner has accepted a request) -->
+                <div id="current-task-container">
+                    <!-- Current task will be populated here only when owner accepts a request -->
+                </div>
+                
+                <!-- New Requests (Always show for available owners) -->
+                <div class="requests-list">
+                    <h3>नए अनुरोध</h3>
+                    <div id="owner-requests-container">
+                        <!-- New requests will be populated here -->
+                    </div>
+                </div>
+                
+                <!-- Contact Info (Show when owner accepts a request) -->
+                <div class="contact-info" id="owner-contact-info">
+                    <h4>ट्रैक्टर उपयोगकर्ता का संपर्क नंबर</h4>
+                    <p id="user-contact-number"></p>
+                </div>
+            </div>
+        </div>
+
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">कैसे काम करता है</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>रजिस्टर करें</h3>
+                        <p>ट्रैक्टर उपयोगकर्ता या मालिक के रूप में रजिस्टर करें और अपना मोबाइल नंबर व लोकेशन दर्ज करें।</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>अनुरोध करें</h3>
+                        <p>उपयोगकर्ता अपनी लोकेशन डालकर ट्रैक्टर के लिए अनुरोध करता है।</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>स्वीकार/अस्वीकार करें</h3>
+                        <p>नजदीकी ट्रैक्टर मालिक को अनुरोध मिलता है और वह उसे स्वीकार या अस्वीकार कर सकता है।</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>संपर्क करें</h3>
+                        <p>अनुरोध स्वीकार होने पर दोनों पक्षों को एक-दूसरे का मोबाइल नंबर मिलता है।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ट्रैक्टर सेवा</h3>
+                    <p>ट्रैक्टर उपयोगकर्ताओं और मालिकों को जोड़ने वाली पहली भारतीय सेवा।</p>
+                </div>
+                <div class="footer-section">
+                    <h3>लिंक्स</h3>
+                    <ul>
+                        <li><a href="#home">होम</a></li>
+                        <li><a href="#how-it-works">कैसे काम करता है</a></li>
+                        <li><a href="#register">रजिस्टर करें</a></li>
+                        <li><a href="#" id="footer-login-link">लॉगिन</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>संपर्क करें</h3>
+                    <ul>
+                        <li>फोन: 9257590502</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ट्रैक्टर सेवा. सभी अधिकार सुरक्षित.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data storage for users and owners (in a real app, this would be a database)
+        let users = JSON.parse(localStorage.getItem('tractorUsers')) || [];
+        let owners = JSON.parse(localStorage.getItem('tractorOwners')) || [];
+        let requests = JSON.parse(localStorage.getItem('tractorRequests')) || [];
+        let currentUser = null;
+        let currentOwner = null;
+
+        // DOM Elements
+        const loginModal = document.getElementById('login-modal');
+        const loginLink = document.getElementById('login-link');
+        const footerLoginLink = document.getElementById('footer-login-link');
+        const closeBtn = document.querySelector('.close-btn');
+        const loginForm = document.getElementById('login-form');
+        const userDashboard = document.getElementById('user-dashboard');
+        const ownerDashboard = document.getElementById('owner-dashboard');
+        const userLogoutBtn = document.getElementById('user-logout');
+        const ownerLogoutBtn = document.getElementById('owner-logout');
+        const userRegistrationForm = document.getElementById('user-registration');
+        const ownerRegistrationForm = document.getElementById('owner-registration');
+        const tractorRequestForm = document.getElementById('tractor-request-form');
+        const ownerRequestsContainer = document.getElementById('owner-requests-container');
+        const userRequestsContainer = document.getElementById('user-requests-container');
+        const currentTaskContainer = document.getElementById('current-task-container');
+        const userContactInfo = document.getElementById('user-contact-info');
+        const ownerContactInfo = document.getElementById('owner-contact-info');
+        const submitRequestBtn = document.getElementById('submit-request-btn');
+        const requestLoading = document.getElementById('request-loading');
+
+        // Open login modal
+        loginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'flex';
+        });
+
+        footerLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'flex';
+        });
+
+        // Close login modal
+        closeBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+        });
+
+        // User Registration
+        userRegistrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const user = {
+                name: document.getElementById('user-name').value,
+                phone: document.getElementById('user-phone').value,
+                location: document.getElementById('user-location').value,
+                password: document.getElementById('user-password').value
+            };
+            
+            // Check if user already exists
+            const existingUser = users.find(u => u.phone === user.phone);
+            if (existingUser) {
+                alert('यह मोबाइल नंबर पहले से रजिस्टर्ड है!');
+                return;
+            }
+            
+            users.push(user);
+            localStorage.setItem('tractorUsers', JSON.stringify(users));
+            alert('उपयोगकर्ता रजिस्ट्रेशन सफलतापूर्वक पूरा हुआ!');
+            userRegistrationForm.reset();
+        });
+
+        // Owner Registration
+        ownerRegistrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const owner = {
+                name: document.getElementById('owner-name').value,
+                phone: document.getElementById('owner-phone').value,
+                location: document.getElementById('owner-location').value,
+                tractorDetails: document.getElementById('tractor-details').value,
+                password: document.getElementById('owner-password').value,
+                isOccupied: false,
+                currentTask: null
+            };
+            
+            // Check if owner already exists
+            const existingOwner = owners.find(o => o.phone === owner.phone);
+            if (existingOwner) {
+                alert('यह मोबाइल नंबर पहले से रजिस्टर्ड है!');
+                return;
+            }
+            
+            owners.push(owner);
+            localStorage.setItem('tractorOwners', JSON.stringify(owners));
+            alert('ट्रैक्टर मालिक रजिस्ट्रेशन सफलतापूर्वक पूरा हुआ!');
+            ownerRegistrationForm.reset();
+        });
+
+        // Login Form
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const userType = document.getElementById('user-type').value;
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (userType === 'user') {
+                // User login
+                const user = users.find(u => u.phone === phone && u.password === password);
+                if (user) {
+                    currentUser = user;
+                    loginModal.style.display = 'none';
+                    userDashboard.style.display = 'block';
+                    loadUserRequests();
+                    loginForm.reset();
+                } else {
+                    alert('गलत मोबाइल नंबर या पासवर्ड!');
+                }
+            } else if (userType === 'owner') {
+                // Owner login
+                const owner = owners.find(o => o.phone === phone && o.password === password);
+                if (owner) {
+                    currentOwner = owner;
+                    loginModal.style.display = 'none';
+                    ownerDashboard.style.display = 'block';
+                    loadOwnerDashboard();
+                    loginForm.reset();
+                } else {
+                    alert('गलत मोबाइल नंबर या पासवर्ड!');
+                }
+            } else {
+                alert('कृपया उपयोगकर्ता प्रकार चुनें!');
+            }
+        });
+
+        // User Logout
+        userLogoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            userDashboard.style.display = 'none';
+            userContactInfo.style.display = 'none';
+        });
+
+        // Owner Logout
+        ownerLogoutBtn.addEventListener('click', () => {
+            currentOwner = null;
+            ownerDashboard.style.display = 'none';
+            ownerContactInfo.style.display = 'none';
+        });
+
+        // Tractor Request Form
+        tractorRequestForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                alert('कृपया पहले लॉगिन करें!');
+                return;
+            }
+            
+            const userLocation = document.getElementById('request-location').value;
+            const details = document.getElementById('request-details').value;
+            
+            // Show loading
+            submitRequestBtn.disabled = true;
+            requestLoading.style.display = 'inline-block';
+            
+            try {
+                // Find nearest available owner
+                const nearestOwner = await findNearestAvailableOwner(userLocation);
+                
+                if (!nearestOwner) {
+                    alert('कोई उपलब्ध ट्रैक्टर मालिक नहीं मिला! कृपया बाद में पुनः प्रयास करें।');
+                    return;
+                }
+                
+                const request = {
+                    id: Date.now(),
+                    userId: currentUser.phone,
+                    userLocation: userLocation,
+                    details: details,
+                    status: 'pending',
+                    ownerId: nearestOwner.phone,
+                    currentOwnerIndex: 0,
+                    ownerQueue: [nearestOwner.phone],
+                    distance: nearestOwner.distance,
+                    createdAt: new Date().toISOString()
+                };
+                
+                requests.push(request);
+                localStorage.setItem('tractorRequests', JSON.stringify(requests));
+                
+                alert(`आपका अनुरोध सफलतापूर्वक भेज दिया गया है! नजदीकी ट्रैक्टर मालिक (${nearestOwner.name}) को भेजा जा रहा है... दूरी: ${nearestOwner.distance} किमी`);
+                tractorRequestForm.reset();
+                loadUserRequests();
+                
+            } catch (error) {
+                console.error('Error finding nearest owner:', error);
+                alert('दूरी की गणना में समस्या आई। कृपया बाद में पुनः प्रयास करें।');
+            } finally {
+                // Hide loading
+                submitRequestBtn.disabled = false;
+                requestLoading.style.display = 'none';
+            }
+        });
+
+        // Improved distance calculation
+        function calculateDistance(location1, location2) {
+            // Common Indian cities and their approximate coordinates
+            const cityData = {
+                'delhi': { lat: 28.6139, lng: 77.2090 },
+                'mumbai': { lat: 19.0760, lng: 72.8777 },
+                'bangalore': { lat: 12.9716, lng: 77.5946 },
+                'chennai': { lat: 13.0827, lng: 80.2707 },
+                'kolkata': { lat: 22.5726, lng: 88.3639 },
+                'hyderabad': { lat: 17.3850, lng: 78.4867 },
+                'pune': { lat: 18.5204, lng: 73.8567 },
+                'ahmedabad': { lat: 23.0225, lng: 72.5714 },
+                'jaipur': { lat: 26.9124, lng: 75.7873 },
+                'lucknow': { lat: 26.8467, lng: 80.9462 }
+            };
+            
+            // Extract city names
+            const getCityName = (location) => {
+                const loc = location.toLowerCase();
+                for (const city in cityData) {
+                    if (loc.includes(city)) {
+                        return city;
+                    }
+                }
+                return null;
+            };
+            
+            const city1 = getCityName(location1);
+            const city2 = getCityName(location2);
+            
+            if (city1 && city2 && city1 !== city2) {
+                // Calculate real distance between known cities
+                return calculateHaversineDistance(cityData[city1], cityData[city2]);
+            } else if (city1 && city2 && city1 === city2) {
+                // Same city - random distance between 1-10 km
+                return Math.floor(Math.random() * 10) + 1;
+            } else {
+                // Unknown locations - random distance between 10-100 km
+                return Math.floor(Math.random() * 90) + 10;
+            }
+        }
+
+        // Haversine formula for distance calculation
+        function calculateHaversineDistance(coord1, coord2) {
+            const R = 6371; // Earth radius in km
+            const dLat = (coord2.lat - coord1.lat) * Math.PI / 180;
+            const dLon = (coord2.lng - coord1.lng) * Math.PI / 180;
+            
+            const a = 
+                Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(coord1.lat * Math.PI / 180) * 
+                Math.cos(coord2.lat * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+            
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const distance = R * c;
+            
+            return Math.round(distance);
+        }
+
+        // Find nearest available owner
+        async function findNearestAvailableOwner(userLocation) {
+            // Get all available owners (not occupied)
+            const availableOwners = owners.filter(owner => !owner.isOccupied);
+            
+            if (availableOwners.length === 0) {
+                return null;
+            }
+            
+            // Calculate distances
+            const ownersWithDistance = availableOwners.map(owner => {
+                const distance = calculateDistance(userLocation, owner.location);
+                return {
+                    ...owner,
+                    distance: distance
+                };
+            });
+            
+            // Sort by distance (nearest first)
+            ownersWithDistance.sort((a, b) => a.distance - b.distance);
+            
+            return ownersWithDistance[0];
+        }
+
+        // Load user requests
+        function loadUserRequests() {
+            if (!currentUser) return;
+            
+            userRequestsContainer.innerHTML = '';
+            
+            const userRequests = requests.filter(req => req.userId === currentUser.phone);
+            
+            if (userRequests.length === 0) {
+                userRequestsContainer.innerHTML = '<p>आपने कोई अनुरोध नहीं किया है</p>';
+                return;
+            }
+            
+            userRequests.forEach(request => {
+                const owner = owners.find(o => o.phone === request.ownerId);
+                const statusText = getStatusText(request.status);
+                const distance = request.distance || calculateDistance(currentUser.location, owner ? owner.location : '');
+                
+                const requestElement = document.createElement('div');
+                requestElement.className = 'request-item';
+                requestElement.innerHTML = `
+                    <h4>अनुरोध #${request.id} <span class="status-badge status-${request.status}">${statusText}</span></h4>
+                    <p><strong>आपकी लोकेशन:</strong> ${request.userLocation}</p>
+                    <p><strong>विवरण:</strong> ${request.details}</p>
+                    <p><strong>वर्तमान मालिक:</strong> ${owner ? owner.name : 'नहीं मिला'}</p>
+                    <p><strong>दूरी:</strong> ${distance} किमी</p>
+                    <p><strong>समय:</strong> ${new Date(request.createdAt).toLocaleString('hi-IN')}</p>
+                `;
+                
+                userRequestsContainer.appendChild(requestElement);
+            });
+        }
+
+        // Load owner dashboard
+        function loadOwnerDashboard() {
+            if (!currentOwner) return;
+            
+            // Load current task (only if owner has accepted a request)
+            loadCurrentTask();
+            
+            // Load new requests (always show for available owners)
+            loadOwnerRequests();
+        }
+
+        // Load current active task (only show when owner has accepted a request)
+        function loadCurrentTask() {
+            currentTaskContainer.innerHTML = '';
+            
+            // Find current active task for this owner
+            const currentTaskRequest = requests.find(req => 
+                req.ownerId === currentOwner.phone && req.status === 'accepted'
+            );
+            
+            if (currentTaskRequest) {
+                const user = users.find(u => u.phone === currentTaskRequest.userId);
+                const distance = currentTaskRequest.distance || calculateDistance(currentOwner.location, currentTaskRequest.userLocation);
+                
+                const taskElement = document.createElement('div');
+                taskElement.className = 'current-task';
+                taskElement.innerHTML = `
+                    <h3>🚜 वर्तमान कार्य</h3>
+                    <p><strong>उपयोगकर्ता:</strong> ${user ? user.name : 'नहीं मिला'}</p>
+                    <p><strong>लोकेशन:</strong> ${currentTaskRequest.userLocation}</p>
+                    <p><strong>दूरी:</strong> ${distance} किमी</p>
+                    <p><strong>विवरण:</strong> ${currentTaskRequest.details}</p>
+                    <p><strong>शुरू होने का समय:</strong> ${new Date(currentTaskRequest.createdAt).toLocaleString('hi-IN')}</p>
+                    <div class="request-actions">
+                        <button class="btn btn-complete" id="complete-task-btn">टास्क पूरा करें</button>
+                    </div>
+                `;
+                
+                currentTaskContainer.appendChild(taskElement);
+                
+                // Add event listener to complete task button
+                document.getElementById('complete-task-btn').addEventListener('click', () => {
+                    completeTask(currentTaskRequest.id);
+                });
+            }
+            // Don't show anything if no current task
+        }
+
+        // Load owner requests (new requests - always show for available owners)
+        function loadOwnerRequests() {
+            if (!currentOwner) return;
+            
+            ownerRequestsContainer.innerHTML = '';
+            
+            // Show pending requests regardless of owner's occupied status
+            // But owner can only accept if not occupied
+            const ownerRequests = requests.filter(req => 
+                req.ownerId === currentOwner.phone && req.status === 'pending'
+            );
+            
+            if (ownerRequests.length === 0) {
+                ownerRequestsContainer.innerHTML = '<p>कोई नए अनुरोध नहीं हैं</p>';
+                return;
+            }
+            
+            ownerRequests.forEach(request => {
+                const user = users.find(u => u.phone === request.userId);
+                if (!user) return;
+                
+                const distance = request.distance || calculateDistance(currentOwner.location, request.userLocation);
+                
+                const requestElement = document.createElement('div');
+                requestElement.className = 'request-item';
+                requestElement.innerHTML = `
+                    <h4>अनुरोध #${request.id}</h4>
+                    <p><strong>उपयोगकर्ता:</strong> ${user.name}</p>
+                    <p><strong>लोकेशन:</strong> ${request.userLocation}</p>
+                    <p><strong>दूरी:</strong> ${distance} किमी</p>
+                    <p><strong>विवरण:</strong> ${request.details}</p>
+                    <p><strong>समय:</strong> ${new Date(request.createdAt).toLocaleString('hi-IN')}</p>
+                    <div class="request-actions">
+                        <button class="btn accept-btn" data-request-id="${request.id}" ${currentOwner.isOccupied ? 'disabled' : ''}>
+                            ${currentOwner.isOccupied ? 'व्यस्त' : 'स्वीकार करें'}
+                        </button>
+                        <button class="btn btn-secondary reject-btn" data-request-id="${request.id}">अस्वीकार करें</button>
+                    </div>
+                    ${currentOwner.isOccupied ? '<p style="color: #d32f2f; margin-top: 5px;">आप पहले से ही एक कार्य में व्यस्त हैं</p>' : ''}
+                `;
+                
+                ownerRequestsContainer.appendChild(requestElement);
+            });
+            
+            // Add event listeners to accept/reject buttons
+            document.querySelectorAll('.accept-btn').forEach(btn => {
+                if (!btn.disabled) {
+                    btn.addEventListener('click', (e) => {
+                        const requestId = parseInt(e.target.getAttribute('data-request-id'));
+                        acceptRequest(requestId);
+                    });
+                }
+            });
+            
+            document.querySelectorAll('.reject-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const requestId = parseInt(e.target.getAttribute('data-request-id'));
+                    rejectRequest(requestId);
+                });
+            });
+        }
+
+        // Get status text in Hindi
+        function getStatusText(status) {
+            switch(status) {
+                case 'pending': return 'लंबित';
+                case 'accepted': return 'स्वीकृत';
+                case 'rejected': return 'अस्वीकृत';
+                case 'completed': return 'पूरा हुआ';
+                default: return status;
+            }
+        }
+
+        // Accept request
+        function acceptRequest(requestId) {
+            const request = requests.find(req => req.id === requestId);
+            if (!request) return;
+            
+            // Check if owner is already occupied
+            if (currentOwner.isOccupied) {
+                alert('आप पहले से ही एक कार्य में व्यस्त हैं!');
+                return;
+            }
+            
+            request.status = 'accepted';
+            
+            // Mark owner as occupied and set current task
+            const ownerIndex = owners.findIndex(o => o.phone === currentOwner.phone);
+            if (ownerIndex !== -1) {
+                owners[ownerIndex].isOccupied = true;
+                owners[ownerIndex].currentTask = requestId;
+            }
+            
+            localStorage.setItem('tractorRequests', JSON.stringify(requests));
+            localStorage.setItem('tractorOwners', JSON.stringify(owners));
+            
+            // Update current owner object
+            currentOwner.isOccupied = true;
+            currentOwner.currentTask = requestId;
+            
+            // Show contact information
+            const user = users.find(u => u.phone === request.userId);
+            if (user) {
+                document.getElementById('user-contact-number').textContent = user.phone;
+                ownerContactInfo.style.display = 'block';
+                
+                // Show owner's number to user
+                showUserContactInfo(currentOwner.phone, requestId);
+            }
+            
+            alert('आपने अनुरोध स्वीकार कर लिया है! उपयोगकर्ता का संपर्क नंबर ऊपर दिखाया गया है। अब आप टास्क पूरा करने का ऑप्शन देख सकते हैं।');
+            loadOwnerDashboard();
+        }
+
+        // Reject request
+        async function rejectRequest(requestId) {
+            const request = requests.find(req => req.id === requestId);
+            if (!request) return;
+            
+            // Find next nearest available owner
+            const nextOwner = await findNextNearestOwner(request.userLocation, request.ownerQueue);
+            
+            if (nextOwner) {
+                // Send request to next nearest owner
+                request.ownerId = nextOwner.phone;
+                request.ownerQueue.push(nextOwner.phone);
+                request.distance = nextOwner.distance;
+                alert(`आपने अनुरोध अस्वीकार कर दिया है! अगले नजदीकी मालिक (${nextOwner.name}) को भेजा जा रहा है। दूरी: ${nextOwner.distance} किमी`);
+            } else {
+                // No more available owners
+                request.status = 'rejected';
+                alert('आपने अनुरोध अस्वीकार कर दिया है! कोई और उपलब्ध मालिक नहीं मिला।');
+            }
+            
+            localStorage.setItem('tractorRequests', JSON.stringify(requests));
+            loadOwnerDashboard();
+        }
+
+        // Complete task
+        function completeTask(requestId) {
+            const request = requests.find(req => req.id === requestId);
+            if (!request) return;
+            
+            // Update request status to completed
+            request.status = 'completed';
+            request.completedAt = new Date().toISOString();
+            
+            // Free up the owner
+            const ownerIndex = owners.findIndex(o => o.phone === currentOwner.phone);
+            if (ownerIndex !== -1) {
+                owners[ownerIndex].isOccupied = false;
+                owners[ownerIndex].currentTask = null;
+            }
+            
+            // Update current owner object
+            currentOwner.isOccupied = false;
+            currentOwner.currentTask = null;
+            
+            localStorage.setItem('tractorRequests', JSON.stringify(requests));
+            localStorage.setItem('tractorOwners', JSON.stringify(owners));
+            
+            // Hide contact info
+            ownerContactInfo.style.display = 'none';
+            
+            alert('कार्य सफलतापूर्वक पूरा हुआ! अब आप नए अनुरोध स्वीकार कर सकते हैं।');
+            loadOwnerDashboard();
+        }
+
+        // Find next nearest owner
+        async function findNextNearestOwner(userLocation, excludedOwners) {
+            const availableOwners = owners.filter(owner => 
+                !owner.isOccupied && !excludedOwners.includes(owner.phone)
+            );
+            
+            if (availableOwners.length === 0) {
+                return null;
+            }
+            
+            // Calculate distances and sort
+            const ownersWithDistance = availableOwners.map(owner => {
+                const distance = calculateDistance(userLocation, owner.location);
+                return {
+                    ...owner,
+                    distance: distance
+                };
+            });
+            
+            ownersWithDistance.sort((a, b) => a.distance - b.distance);
+            
+            return ownersWithDistance[0];
+        }
+
+        // Show user contact info
+        function showUserContactInfo(ownerPhone, requestId) {
+            document.getElementById('owner-contact-number').textContent = ownerPhone;
+            userContactInfo.style.display = 'block';
+            
+            // Update user's request status
+            const requestIndex = requests.findIndex(req => req.id === requestId);
+            if (requestIndex !== -1) {
+                requests[requestIndex].status = 'accepted';
+                localStorage.setItem('tractorRequests', JSON.stringify(requests));
+                loadUserRequests();
+            }
+        }
+    </script>
+</body>
+</html>
